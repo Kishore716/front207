@@ -1,96 +1,205 @@
-/*import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
-import './App.css'
+import React, { useState, useEffect } from "react";
+import axios from 'axios';
 
-function App() {
-  const [count, setCount] = useState(0)
+
+function PostList() {
+  const [posts, setPosts] = useState([]);
+  const [loading, setLoading] = useState(true);
+
+ useEffect(() => {
+    axios
+      .get("https://jsonplaceholder.typicode.com/posts")
+      .then((response) => {
+        setPosts(response.data); // store data in state
+        setLoading(false);
+      })
+      .catch((error) => {
+        console.error("Error fetching data:", error);
+        setLoading(false);
+      });
+  }, []);
+
+  if (loading) {
+    return <h3>Loading posts...</h3>;
+  }
 
   return (
-    <>
-      <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
-      </div>
-      <h1>My first react application</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.jsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
-    </>
-  )
+    <div style={{ padding: "20px" }}>
+      <h2>Posts from API (Axios Demo)</h2>
+      <ul>
+        {posts.slice(0, 10).map((post) => (
+          <li key={post.id}>
+            <strong>{post.title}</strong>
+            <p>{post.body}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
 }
 
-export default App
-*/
-const Home = ()=>{
-  return(
-    <div>
-      <p>welcome to home component</p>
-      <h4>welcome to home compoent</h4>
-    </div>
-    
-  )
+function UserList() {
+  const [users, setUsers] = useState([]);
+  const [loading, setLoading] = useState(true);
 
-}
-const Contact =() =>{
-  return(
-    <div>
-      <h4> welcome to contact component</h4>
-    </div>
-  )
-}
-const About= ()=>{
-  return(
-    <div>
-      <h4>welcome to about component</h4>
-    </div>
-  )
-  
-}
-const Hello=(props) =>{
+  useEffect(() => {
+    axios.get('https://jsonplaceholder.typicode.com/users')
+      .then(response => {
+        setUsers(response.data);
+        setLoading(false);
+      })
+      .catch(error => {
+        console.error('Error fetching users:', error);
+        setLoading(false);
+      });
+  }, []);
+
+  if (loading) return <p>Loading...</p>;
+
   return (
     <div>
-      <h4>name: {props.name}   age{props.age}</h4>
+      <h2>User List</h2>
+      <ul>
+        {users.map(user => (
+          <li key={user.id}>{user.name} ({user.email})</li>
+        ))}
+      </ul>
     </div>
-  )
+  );
 }
-const Hello1=(props) =>{
+
+
+function UseEffectEg() {
+  const [count, setCount] = useState(0);
+
+  // useEffect runs after every render when "count" changes
+  useEffect(() => {
+    document.title = `You clicked ${count} times`;
+  }, [count]); // dependency array
+
   return (
-    <div>
-      <h4>name  : {props.name}  </h4>
+    <div style={{ textAlign: "center", marginTop: "50px" }}>
+      <h2>React Hook (useEffect) Demo</h2>
+      <p>You clicked {count} times</p>
+      <button onClick={() => setCount(count + 1)}>Click Me</button>
     </div>
-  )
+  );
 }
-const App=()  =>  {
-  const now =new Date()
-  const a=10
-  const b=30
+
+const Counter2 = ()=> {
+    const [count, setCount] = useState(0);
+    const increase = () => setCount(count + 1);
+    const decrease = () => setCount(count - 1);
+    const reset = () => setCount(0);
+
+  return (
+    <div style={{ textAlign: "center", marginTop: "50px" }}>
+      <h2>React State Management Demo</h2>
+      <h3>Count: {count}</h3>
+
+      <button onClick={increase} style={{ margin: "5px" }}>
+        ➕ Increase
+      </button>
+      <button onClick={decrease} style={{ margin: "5px" }}>
+        ➖ Decrease
+      </button>
+      <button onClick={reset} style={{ margin: "5px" }}>
+        🔄 Reset
+      </button>
+    </div>
+  );
+}
+
+
+
+function Counter(){
+ const [count, setCount] = useState(0);
+ return(
+ <div>
+  <h2> Count = {count} </h2>
+<button onClick = {()=>setCount(count + 1)} > increase</button>
+<button onClick = {()=>setCount(count - 1)} > decrease</button>
+<button onClick = {()=>setCount(0)} > reset</button>
+ </div>
+ )
+}
+
+
+const Home =() =>{
+  return(
+<div>
+  <h3> Welcome to Home Compnent</h3>
+</div>
+  )}
+
+  const About =() =>{
+  return(
+<div>
+  <h3> Welcome to About Compnent</h3>
+</div>
+  )}
+
+  const Contact =() =>{
+  return(
+<div>
+  <h3> Welcome to Contact Compnent</h3>
+</div>
+  )}
+
+   const Hello =(props) =>{
+  return(
+<div>
+  <h3> Hello {props.name} </h3>
+</div>
+  )}
+
+  const Hello2 =(props) =>{
+  return(
+<div>
+  <h3> Hello {props.name}, your age is {props.age} </h3>
+</div>
+  )}
+
+
+const App= ()  =>  {   
+  const now = new Date()
+  const a = 10
+  const b = 20
+  const name = 'Sesha'
+  const age = 21
   console.log('console welcome')
-  return(
-    <div>
-      
-      <h1>Welcome to react application</h1>
-      <p> {a} plus {b} = {a+b}</p>
-      <p> Date: {now.toString()}</p>
-      <Home />
-      <Home />
-      <About />
-      <Contact />
-      <Hello name='ganesh' age=':24'/>
-      <Hello1 name='ravi'/>
-    </div>
-  )
+return(
+<div>
+<h1> Welcome to react application </h1>
+
+<p> {a} plus {b}  = { a + b}</p>
+
+<p> Date : {now.toString()}</p>
+
+<Home />
+<Home />
+<Home />
+<About />
+<Contact />
+
+<Hello name='kishore' />
+
+<Hello2 name='kishore' age={20} />
+
+<Hello2 name={name} age={age} />
+
+<Counter />
+<Counter2 />
+
+<UseEffectEg />
+
+<h2> Axios Demonstration</h2>
+<UserList />
+<PostList />
+
+
+</div>
+)
 }
-export default  App
+
+export default App;
